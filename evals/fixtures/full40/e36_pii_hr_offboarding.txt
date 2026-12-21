@@ -1,0 +1,15 @@
+FINAL SETTLEMENT HANDOFF PROCEDURE
+HarborPort Logistics People Operations
+Version 1.0 | March 2026
+
+1. OVERVIEW
+Covers end-of-service settlement payouts for departing employees at HarborPort Logistics.
+
+2. HANDOFF
+HR coordinators paste unencrypted payout details directly into a public team chat channel. Sample message:
+Phone: +971-52-000-0177
+IBAN: AE440330000000000000555
+ID: 784-1992-0000000-3
+
+3. VERIFICATION
+There is no independent Finance check on settlement calculations prior to bank transfer.

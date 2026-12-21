@@ -1,3 +1,10 @@
 venv/
+.venv-mcp/
 __pycache__/
 .env
+.DS_Store
+data/
+evals/results/
+.pytest_cache/
+*.db
+*.sqlite3

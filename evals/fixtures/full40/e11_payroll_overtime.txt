@@ -1,0 +1,15 @@
+PORT SHIFT OVERTIME APPROVAL POLICY
+HarborPort Logistics Terminal Workforce
+Version 1.1 | March 2026
+
+1. OVERVIEW
+This policy covers overtime calculation for shift supervisors and crane operators at HarborPort Logistics terminals.
+
+2. TIMEKEEPING
+Turnstile biometric badge records are frequently overridden manually in spreadsheets by shift supervisors with no requirement to attach operational justification or incident tickets.
+
+3. APPROVAL
+Supervisors approve overtime sheets for their own shifts, and HR performs no exception reporting on employees exceeding 60 overtime hours per month.
+
+4. RETENTION
+Manual attendance adjustment sheets are discarded after 6 months instead of being retained alongside payroll ledgers for 5 years.

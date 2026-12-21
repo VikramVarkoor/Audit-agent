@@ -1,0 +1,15 @@
+DOMESTIC WIRE PAYMENT UPLOAD PROCESS
+HarborPort Logistics Regional Treasury
+Version 1.1 | March 2026
+
+1. OVERVIEW
+This procedure describes batch vendor wire payments prepared by HarborPort Logistics regional treasury analysts.
+
+2. FILE PREPARATION
+Analysts export payment instructions from the ERP into an editable CSV spreadsheet on local desktops prior to uploading it to the corporate banking portal. No cryptographic hash validates file integrity between export and upload.
+
+3. AUTHORIZATION
+Treasury supervisors approve payment batches by replying ok in chat rather than executing dual hardware-token maker-checker approval inside the portal.
+
+4. RECONCILIATION
+Bank statements are reconciled against the general ledger once per month instead of daily, delaying detection of unauthorized disbursements.

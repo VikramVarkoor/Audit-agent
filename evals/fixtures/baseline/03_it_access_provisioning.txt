@@ -1,0 +1,18 @@
+ERP USER ACCESS PROVISIONING POLICY
+HarborPort Logistics Enterprise IT
+Version 1.4 | January 2026
+
+1. OVERVIEW
+This document defines user access provisioning, privileged credential management, and offboarding procedures for the HarborPort Logistics core Finance and Procurement ERP system.
+
+2. ACCESS PROVISIONING
+Managers request ERP roles via free-text email to the IT helpdesk. There is no formal role-based access control (RBAC) matrix, and Segregation of Duties conflict checks are not performed before granting permissions.
+
+3. AUTHENTICATION AND PRIVILEGED ACCESS
+Multi-factor authentication (MFA) is not enabled for Finance ERP users. System administrators use a single shared account named "erp_admin". The password for "erp_admin" is stored in an unprotected Excel workbook on a department network share and has not been rotated since 2023.
+
+4. USER ACCESS REVIEW
+There is no scheduled quarterly or semi-annual user access recertification. Dormant accounts are never automatically suspended after periods of inactivity.
+
+5. OFFBOARDING
+When employees resign or are terminated, HR notifies IT manually via weekly summary email. As a result, terminated staff routinely retain active ERP and approval access for up to 45 days after their last working day.

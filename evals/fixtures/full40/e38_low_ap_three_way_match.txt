@@ -1,0 +1,15 @@
+AUTOMATED ACCOUNTS PAYABLE STANDARD
+HarborPort Logistics Shared Services
+Version 3.1 | March 2026
+
+1. OVERVIEW
+Defines automated invoice processing and payment release controls at HarborPort Logistics.
+
+2. THREE-WAY MATCH
+All supplier invoices must pass automated ERP 3-way matching against approved Purchase Orders and digitized Goods Receipt Notes before posting.
+
+3. DUPLICATE PREVENTION
+Real-time duplicate invoice detection blocks matching vendor number, invoice ID, date, or amount combinations at point of entry.
+
+4. APPROVAL AND LOGGING
+Payment batches require dual electronic sign-off by independent controllers. Immutable 7-year audit logs capture every invoice state transition.

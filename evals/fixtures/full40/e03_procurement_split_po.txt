@@ -1,0 +1,15 @@
+INDIRECT SPEND AND PO THRESHOLD POLICY
+HarborPort Logistics Facilities Management
+Version 1.3 | February 2026
+
+1. OVERVIEW
+This policy covers facilities maintenance contracts and consumables across HarborPort Logistics warehouse sites.
+
+2. APPROVAL LIMITS
+Purchase orders under AED 25,000 require only supervisor sign-off. The ERP does not monitor cumulative spend per vendor within a rolling 30-day period to detect split purchase orders circumventing higher approval thresholds.
+
+3. RETROSPECTIVE POS
+Departments routinely issue purchase orders after vendor invoices arrive. Retrospective POs are not flagged or escalated to the Finance Controller for review.
+
+4. RETENTION
+Signed maintenance completion notes remain in individual email inboxes with no centralized archive or backup schedule.

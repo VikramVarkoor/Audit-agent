@@ -1,0 +1,14 @@
+EXPENSE AUDIT EXPORT PROCEDURE
+HarborPort Logistics Corporate Finance
+Version 1.0 | February 2026
+
+1. OVERVIEW
+Defines quarterly export of reimbursed employee travel records at HarborPort Logistics.
+
+2. EXPORT CONTENT
+Unmasked identity numbers and personal emails are emailed to external auditors over plain SMTP. Example record:
+Email: nadia.r@example.invalid
+National ID: 784-1988-0000000-2
+
+3. RETENTION
+Exported spreadsheets are never purged from sent-mail folders after the quarterly audit concludes.

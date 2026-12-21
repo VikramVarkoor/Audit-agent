@@ -1,0 +1,15 @@
+VENDOR CONTACT DIRECTORY SOP
+HarborPort Logistics Supplier Relations
+Version 1.0 | March 2026
+
+1. OVERVIEW
+Maintains supplier finance contacts and payout accounts for HarborPort Logistics.
+
+2. STORAGE
+An editable spreadsheet containing personal banking and phone records is shared globally on an open intranet folder. Example entry:
+Contact Email: omar.k@example.invalid
+Phone: +971-55-000-0148
+Bank IBAN: AE120330000000000000999
+
+3. ACCESS CONTROL
+No role-based access control restricts viewing or editing supplier contact details.

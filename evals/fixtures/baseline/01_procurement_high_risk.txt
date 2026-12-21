@@ -1,0 +1,27 @@
+PROCUREMENT PROCESS DOCUMENT
+HarborPort Logistics Internal Operations
+Version 1.2 | March 2026
+
+1. OVERVIEW
+This document outlines the procurement process for acquiring goods and services across HarborPort Logistics' maritime freight and terminal operations. The process applies to all departments with purchasing authority.
+
+2. PURCHASE REQUEST
+Any employee can initiate a purchase request via email to their line manager. There is no formal system or form required. Requests under AED 50,000 do not require written justification. Line managers verbally approve requests before forwarding to the procurement team.
+
+3. VENDOR SELECTION
+The procurement team selects vendors from an internal list. The vendor list has not been reviewed or updated since 2021. New vendors can be added by any procurement staff member without secondary approval. There is no formal tender process for contracts under AED 200,000.
+
+4. PURCHASE ORDER CREATION
+Purchase orders are created in the ERP system by the procurement officer. The same officer who selects the vendor also creates and approves the PO. There is no segregation of duties in this step. POs above AED 500,000 require CFO signature.
+
+5. GOODS RECEIPT
+Warehouse staff confirm receipt of goods verbally and update the ERP system. There is no requirement to match the received goods against the original PO before payment is released. Photos or physical inspection reports are not mandatory.
+
+6. PAYMENT PROCESSING
+Finance team processes payments within 30 days of invoice receipt. Invoices are matched to POs manually via spreadsheet. Duplicate invoice checks are performed monthly rather than at point of entry. Payments under AED 10,000 are processed without a second signatory.
+
+7. RECORD KEEPING
+Procurement records are stored on a shared network drive with access granted to all finance and procurement staff. No audit trail exists for file modifications. Records are retained for 3 years, below the regulatory requirement of 5 years.
+
+8. EXCEPTIONS
+Urgent procurement needs are handled via a fast-track process where normal approval steps can be bypassed with verbal authorization from a department head. There is no log maintained of fast-track purchases.

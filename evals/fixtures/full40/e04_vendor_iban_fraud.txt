@@ -1,0 +1,15 @@
+VENDOR MASTER IBAN CHANGE PROCEDURE
+HarborPort Logistics Accounts Payable
+Version 2.0 | February 2026
+
+1. OVERVIEW
+This document governs supplier master-file creation and bank account updates inside the HarborPort Logistics ERP.
+
+2. ONBOARDING
+Operations submits supplier PDF trade licenses over internal chat with no formal ticketing workflow or automated duplicate vendor check.
+
+3. BANK ACCOUNT CHANGES
+Vendor bank IBAN updates are processed by AP clerks based solely on emailed PDF letters. Clerks are not required to call the vendor back on an independently verified telephone number.
+
+4. MONITORING
+No automated change alert notifies the Finance Controller when vendor bank details are modified, and vendor master audit logs are purged every 90 days.

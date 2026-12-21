@@ -1,9 +1,9 @@
 PROCUREMENT PROCESS DOCUMENT
-DP World Internal Operations
+HarborPort Logistics Internal Operations
 Version 1.2 | March 2026
 
 1. OVERVIEW
-This document outlines the procurement process for acquiring goods and services across DP World's logistics and port operations. The process applies to all departments with purchasing authority.
+This document outlines the procurement process for acquiring goods and services across HarborPort Logistics' maritime freight and terminal operations. The process applies to all departments with purchasing authority.
 
 2. PURCHASE REQUEST
 Any employee can initiate a purchase request via email to their line manager. There is no formal system or form required. Requests under AED 50,000 do not require written justification. Line managers verbally approve requests before forwarding to the procurement team.

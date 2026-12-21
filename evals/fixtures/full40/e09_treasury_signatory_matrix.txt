@@ -1,0 +1,15 @@
+BANK SIGNATORY GOVERNANCE PROCEDURE
+HarborPort Logistics Group Treasury
+Version 1.2 | February 2026
+
+1. OVERVIEW
+This document governs authorized signatories on HarborPort Logistics operating and escrow bank accounts.
+
+2. MANDATE UPDATES
+The bank signatory matrix has not been refreshed since 2022. Two former regional directors remain listed as authorized signatories on active foreign-currency accounts.
+
+3. THRESHOLDS
+Single signatory authority remains enabled for transfers up to AED 250,000 despite revised group policy lowering the single-signature cap to AED 25,000.
+
+4. REVIEW
+Internal audit does not receive direct confirmation letters from partner banks listing active authorized signers annually.

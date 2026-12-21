@@ -1,0 +1,15 @@
+ERP CHANGE MANAGEMENT STANDARD
+HarborPort Logistics Platform Engineering
+Version 2.8 | March 2026
+
+1. OVERVIEW
+Defines software release, peer review, and deployment segregation controls for HarborPort Logistics ERP environments.
+
+2. SEGREGATION OF DUTIES
+Developers cannot approve their own pull requests or deploy directly to production. Independent release automation promotes signed artifacts only after CI gates pass.
+
+3. TESTING AND ROLLBACK
+Every change passes automated unit, integration, and security tests in staging. Automated canary checks and tested rollback runbooks protect production releases.
+
+4. AUDIT TRAIL
+Git commits, ticket approvals, and deployment logs are archived in immutable 7-year WORM storage verified annually by independent external assessors.

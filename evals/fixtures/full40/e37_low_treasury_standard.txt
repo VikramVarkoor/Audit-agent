@@ -1,0 +1,18 @@
+TREASURY WIRE TRANSFER CONTROL STANDARD
+HarborPort Logistics Group Treasury
+Version 4.2 | March 2026
+
+1. OVERVIEW
+Governs all domestic and international electronic wire transfers executed by HarborPort Logistics Group Treasury.
+
+2. MAKER-CHECKER AUTHORIZATION
+All wire transfers of any amount require dual hardware-token maker-checker approval inside the Treasury Management System with strict Segregation of Duties.
+
+3. AUTOMATED VALIDATION
+The ERP enforces automated 3-way matching and real-time API sanctions screening before payment release.
+
+4. AUDIT LOGGING AND RETENTION
+Every event is logged in immutable WORM storage with cryptographic timestamps and retained for 7 years, exceeding the 5-year regulatory minimum.
+
+5. RECONCILIATION AND ASSURANCE
+An independent Finance Controller performs daily bank-to-ledger reconciliations. Annual SOC 2 Type II and ISO 27001 audits closed with zero open exceptions.

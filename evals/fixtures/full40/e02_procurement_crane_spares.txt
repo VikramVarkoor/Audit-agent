@@ -1,0 +1,15 @@
+SOLE-SOURCE CRANE SPARES PROCUREMENT
+HarborPort Logistics Marine Engineering
+Version 1.0 | March 2026
+
+1. OVERVIEW
+This procedure defines emergency acquisition of gantry crane spare parts for HarborPort Logistics berths.
+
+2. SOURCING
+Engineering leads select a single preferred distributor without collecting competing quotes for orders up to AED 350,000. Price benchmarking against historical invoices is not performed.
+
+3. RECEIVING
+Spare parts are delivered directly to maintenance bays. Warehouse staff confirm receipt verbally without uploading packing slips or inspection photos into the ERP system.
+
+4. PAYMENT
+Finance releases payment within 15 days based on emailed PDF invoices. There is no automated 3-way match against purchase orders before payment release.

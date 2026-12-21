@@ -1,0 +1,18 @@
+VENDOR ONBOARDING AND MASTER DATA PROCESS
+HarborPort Logistics Accounts Payable
+Version 2.0 | February 2026
+
+1. OVERVIEW
+This document governs how HarborPort Logistics onboards new suppliers and updates supplier master records, including banking instructions, in the ERP vendor master file.
+
+2. SUPPLIER REQUEST INTAKE
+Operations teams submit new supplier requests by attaching scanned PDF trade licenses to an internal chat thread. No structured onboarding ticket or mandatory tax registration verification is enforced.
+
+3. KYC AND SANCTIONS SCREENING
+HarborPort Logistics does not perform automated sanctions, PEP, or beneficial-ownership screening prior to vendor activation. Trade license expiry dates are not monitored after onboarding.
+
+4. MASTER FILE CREATION AND DUPLICATE CHECKS
+Any Accounts Payable (AP) clerk can create a vendor record and activate it immediately without secondary approval from a supervisor or master-data team. There is no automated cross-check comparing vendor bank accounts, phone numbers, or addresses against employee payroll records.
+
+5. BANK ACCOUNT CHANGES
+Vendor bank IBAN updates are processed by AP clerks based solely on emailed PDF letters from the supplier. Clerks are not required to call the vendor back on an independently verified telephone number. No system-generated change alert is sent to the Finance Controller, and vendor master audit logs are overwritten every 90 days.

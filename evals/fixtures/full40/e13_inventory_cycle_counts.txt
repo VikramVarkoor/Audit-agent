@@ -1,0 +1,15 @@
+ANNUAL STOCK COUNT STANDARD
+HarborPort Logistics Spare Parts Depot
+Version 1.2 | January 2026
+
+1. OVERVIEW
+This document outlines physical inventory counts for high-value maritime spare parts stocked by HarborPort Logistics.
+
+2. COUNT EXECUTION
+Physical counts are performed only once annually. Count sheets display system book quantities in advance rather than enforcing blind counts by independent teams.
+
+3. VARIANCES
+Inventory clerks who maintain daily stock records also perform the annual count and post adjustment entries to clear discrepancies without root-cause investigation.
+
+4. REPORTING
+Shrinkage trends are not summarized or presented to senior operations leadership or Finance.

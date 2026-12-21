@@ -1,0 +1,15 @@
+IDENTITY AND ACCESS MANAGEMENT STANDARD
+HarborPort Logistics Cyber Defense
+Version 3.0 | March 2026
+
+1. OVERVIEW
+Governs authentication, least-privilege RBAC, and lifecycle provisioning for HarborPort Logistics enterprise systems.
+
+2. AUTHENTICATION
+Single sign-on (SSO) with phishing-resistant hardware FIDO2 MFA is mandatory for all ERP and cloud administrative accounts. Shared accounts are technically prohibited.
+
+3. LIFECYCLE AUTOMATION
+Automated HRIS-to-IAM integration revokes all active sessions and ERP roles immediately upon employee termination.
+
+4. REVIEW AND LOGGING
+Quarterly user access recertification completes within 10 business days, and immutable SIEM audit logs are retained for 7 years with zero exceptions in the latest external audit.

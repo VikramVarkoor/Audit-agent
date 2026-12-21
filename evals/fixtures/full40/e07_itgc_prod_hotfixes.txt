@@ -1,0 +1,15 @@
+ERP CHANGE MANAGEMENT AND DATABASE ACCESS
+HarborPort Logistics Application Support
+Version 1.0 | March 2026
+
+1. OVERVIEW
+This document outlines emergency bug fixes and direct database updates for the HarborPort Logistics billing and customs clearance ERP.
+
+2. CHANGE APPROVAL
+Developers possess standing write access to the production database and deploy hotfixes directly without peer code review or change-advisory board approval.
+
+3. TESTING
+Emergency changes bypass staging and automated regression tests. No post-implementation validation record is attached to support tickets.
+
+4. LOGGING
+Database administrators can disable query logging temporarily during maintenance without alerting Security Operations.

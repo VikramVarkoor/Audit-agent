@@ -1,0 +1,15 @@
+MONTHLY PAYROLL APPROVAL PROCEDURE
+HarborPort Logistics Human Resources
+Version 1.5 | March 2026
+
+1. OVERVIEW
+This document outlines calculation, approval, and disbursement controls for HarborPort Logistics hourly and salaried payroll.
+
+2. HEADCOUNT CHANGES
+The payroll specialist can add new employees directly to the payroll register without independent HR director approval or cross-check against signed employment contracts.
+
+3. RECONCILIATION
+Total monthly payroll expense is not reconciled against the prior month variance or approved department headcount budgets before bank file release.
+
+4. SEGREGATION
+The same specialist who enters bank account changes also submits the final net-pay transfer file to the bank portal without secondary review.

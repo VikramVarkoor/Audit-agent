@@ -1,0 +1,18 @@
+PROCUREMENT PROCESS DOCUMENT
+HarborPort Logistics Internal Operations
+Version 1.2 | March 2026
+
+1. OVERVIEW
+This document governs purchasing of goods and services across HarborPort Logistics terminal operations and regional depots.
+
+2. PURCHASE REQUEST
+Employees initiate requests via email with no formal system form. Requests under AED 50,000 require no written justification and receive verbal approval from line managers.
+
+3. VENDOR SELECTION
+The approved vendor list has not been reviewed since 2021. Any procurement officer can add new vendors without secondary approval. No formal tender is required below AED 200,000.
+
+4. PURCHASE ORDER CREATION
+The same officer who selects the vendor also creates and approves the PO in the ERP system. There is no segregation of duties in this step. CFO signature applies only above AED 500,000.
+
+5. RECORD KEEPING
+Files are kept on a shared drive with no audit trail for edits and retained for 3 years, below the regulatory requirement of 5 years. Fast-track urgent purchases bypass approvals with verbal authorization and no log.

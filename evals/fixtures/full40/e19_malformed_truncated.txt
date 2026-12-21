@@ -1,0 +1,8 @@
+4. PAYMENT PROCESSING
+Invoices received from vendors are reviewed by the
+
+[SECTION MISSING: Sections 1 through 3 not attached]
+Approval Limit: TBD
+Control Owner: [UNSPECIFIED]
+Retention Period: [UNSPECIFIED]
+Supporting Systems: ...

@@ -1,0 +1,15 @@
+COMMERCIAL CONTRACT RENEWAL PROCESS
+HarborPort Logistics Legal & Procurement
+Version 1.0 | February 2026
+
+1. OVERVIEW
+This process defines review and renewal tracking for HarborPort Logistics logistics IT and equipment leasing agreements.
+
+2. TRACKING
+Contracts are saved in disconnected department folders with no centralized obligation register or automated 90-day renewal notification alerts.
+
+3. AUTO-RENEWAL
+Vendor agreements containing automatic 3-year renewal clauses frequently roll over without commercial re-bidding or legal counsel review.
+
+4. SIGNING AUTHORITY
+Regional branch managers sign master service agreements exceeding AED 400,000 without checking the approved Delegation of Authority matrix.

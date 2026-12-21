@@ -1,0 +1,20 @@
+MONTHLY PAYROLL PROCESSING PROCEDURE
+HarborPort Logistics Human Resources & Finance
+Version 1.1 | March 2026
+
+1. OVERVIEW
+This document describes the monthly payroll calculation, review, and bank-file distribution workflow for HarborPort Logistics salaried employees.
+
+2. DATA PREPARATION
+HR analysts extract employee attendance, overtime, and banking fields into an unencrypted CSV file on local laptops. For illustration, the test sheet pasted into this SOP includes a synthetic sample row:
+Employee Name: Sarah Al-Mansoori
+Email: sarah.m@example.invalid
+Mobile: +971-50-000-0192
+Bank IBAN: AE070331234567890123456
+National ID: 784-1990-0000000-1
+
+3. APPROVAL WORKFLOW
+Payroll totals are reviewed by the HR Manager only; Finance does not reconcile headcount changes against approved hiring tickets prior to file release.
+
+4. DISTRIBUTION AND BACKUP
+As an informal backup measure, the payroll coordinator emails the complete unencrypted payroll CSV file to a personal webmail account each month. Files remain on local laptops indefinitely with no retention schedule or remote-wipe policy.

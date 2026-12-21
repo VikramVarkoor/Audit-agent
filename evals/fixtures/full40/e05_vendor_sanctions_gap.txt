@@ -1,0 +1,15 @@
+THIRD-PARTY SUPPLIER DUE DILIGENCE
+HarborPort Logistics Supply Chain Compliance
+Version 1.1 | March 2026
+
+1. OVERVIEW
+This standard defines screening and renewal monitoring for international freight and logistics subcontractors working with HarborPort Logistics.
+
+2. SANCTIONS SCREENING
+HarborPort Logistics does not perform automated sanctions, PEP, or beneficial ownership screening prior to activating new freight subcontractors in the vendor master.
+
+3. LICENSE EXPIRY
+Trade licenses and insurance certificates are captured once at onboarding. There is no automated expiry alert or automatic block on payments to suppliers with expired licenses.
+
+4. CONFLICT OF INTEREST
+Vendor bank accounts and addresses are never cross-checked against employee payroll master records to detect undisclosed related-party transactions.

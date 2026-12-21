@@ -1,0 +1,15 @@
+PROJECT VARIATION ORDER PROCEDURE
+HarborPort Logistics Capital Projects
+Version 1.3 | March 2026
+
+1. OVERVIEW
+This procedure controls mid-project scope changes and cost variations for HarborPort Logistics berth expansion contractors.
+
+2. CHANGE INITIATION
+Site engineers approve verbal scope variations on site before written variation orders are priced or reviewed by Quantity Surveyors.
+
+3. COST CAPS
+Cumulative variation orders are not tracked against original contract values, allowing total spend to exceed board-approved capital budgets by more than 25 percent without re-approval.
+
+4. DOCUMENTATION
+Signed site instructions are scanned at project closeout rather than logged contemporaneously in the project management system.

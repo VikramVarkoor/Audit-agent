@@ -1,0 +1,20 @@
+MONTHLY PAYROLL PROCESSING PROCEDURE
+HarborPort Logistics Human Resources
+Version 1.1 | March 2026
+
+1. OVERVIEW
+Describes monthly payroll calculation and bank-file distribution at HarborPort Logistics.
+
+2. DATA PREPARATION
+Analysts export unencrypted CSV files on local laptops. Sample pasted row:
+Employee Name: Sarah Al-Mansoori
+Email: sarah.m@example.invalid
+Mobile: +971-50-000-0192
+Bank IBAN: AE070331234567890123456
+National ID: 784-1990-0000000-1
+
+3. DISTRIBUTION
+As an informal backup, the coordinator emails the unencrypted payroll CSV to a personal webmail account each month.
+
+4. RETENTION
+Local laptop copies remain indefinitely with no encryption or remote-wipe policy.

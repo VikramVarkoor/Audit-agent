@@ -1,0 +1,15 @@
+TRAVEL AND EXPENSE REIMBURSEMENT PROCESS
+HarborPort Logistics Corporate Finance
+Version 3.0 | March 2026
+
+1. OVERVIEW
+This document outlines rules for employee business travel bookings, per-diem allowances, and out-of-pocket expense reimbursements at HarborPort Logistics.
+
+2. SUBMISSION AND DOCUMENTATION
+All expense claims must be submitted through the digital Expense Portal. Claims exceeding AED 500 require itemized tax receipts attached to the line item. Duplicate receipt detection is automatically enabled in the portal.
+
+3. APPROVAL AND PAYMENT
+Each claim requires digital approval from the employee's direct line manager prior to reimbursement. Employees cannot approve their own expenses. Corporate credit card statements are reconciled monthly by Finance Analysts against portal submissions.
+
+4. MONITORING AND POLICY MAINTENANCE
+Post-payment audit sampling is performed quarterly on 5% of approved claims rather than risk-based targeting of outliers. Additionally, the international per-diem rate table has not been formally reviewed or updated in 18 months.

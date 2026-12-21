@@ -1,0 +1,15 @@
+DAMAGED CARGO WRITE-OFF PROCEDURE
+HarborPort Logistics Warehouse Operations
+Version 1.0 | March 2026
+
+1. OVERVIEW
+This procedure defines inspection, approval, and accounting write-off steps for damaged or missing bonded inventory at HarborPort Logistics.
+
+2. INSPECTION
+Warehouse managers determine inventory damage status unilaterally without independent quality inspector verification or photographic evidence.
+
+3. WRITE-OFF APPROVAL
+Adjustments reducing ERP stock quantities up to AED 150,000 are posted directly by warehouse staff with no Finance Controller sign-off.
+
+4. SCRAP DISPOSAL
+Scrapped goods leave the terminal without gate-pass reconciliation against ERP write-off vouchers, preventing verification of physical destruction.
