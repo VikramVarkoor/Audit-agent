@@ -70,6 +70,17 @@
     return `${String(mins).padStart(2, "0")}:${secs.toFixed(1).padStart(4, "0")}`;
   }
 
+  function formatEnumLabel(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "N/A";
+    const map = {
+      PENDING_HUMAN_REVIEW: "PENDING REVIEW",
+      AUTO_APPROVED: "AUTO APPROVED",
+      INSUFFICIENT_DATA: "INSUFFICIENT DATA",
+    };
+    return map[raw] || raw.replace(/_/g, " ");
+  }
+
   function formatUtcTimestamp(iso) {
     if (!iso) return "";
     const parsed = new Date(iso);
@@ -221,7 +232,7 @@
       btn.appendChild(top);
 
       btn.appendChild(el("div", "ledger-doc", item.doc_id || item.title || "Untitled"));
-      const statusText = `${item.status || "COMPLETED"} | ${item.human_review_status || "PENDING_HUMAN_REVIEW"}`;
+      const statusText = `${formatEnumLabel(item.status || "COMPLETED")} | ${formatEnumLabel(item.human_review_status || "PENDING_HUMAN_REVIEW")}`;
       btn.appendChild(el("div", "ledger-sub", statusText));
 
       btn.addEventListener("click", () => {
@@ -394,11 +405,11 @@
     statRisk.className = `strip-value ${riskTextClass(report.overall_risk_rating)}`;
 
     const statRun = document.getElementById("stat-run");
-    statRun.textContent = report.status || "N/A";
+    statRun.textContent = formatEnumLabel(report.status || "N/A");
     statRun.className = `strip-value ${report.status === "INSUFFICIENT_DATA" ? "val-ochre" : ""}`;
 
     const statReview = document.getElementById("stat-review");
-    statReview.textContent = report.human_review_status || "N/A";
+    statReview.textContent = formatEnumLabel(report.human_review_status || "N/A");
     statReview.className = `strip-value ${riskTextClass(report.human_review_status)}`;
 
     document.getElementById("stat-report-date").textContent = report.report_date || "N/A";
