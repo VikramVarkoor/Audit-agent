@@ -277,3 +277,48 @@ def test_orchestrator_captures_active_otel_trace_id(monkeypatch) -> None:
     int(report.trace_id, 16)  # valid 32-hex trace ID
     finished = exporter.get_finished_spans()
     assert any(s.name == "audit.run" for s in finished)
+
+
+def test_root_serves_archival_workbench_html_and_static_assets(tmp_path: Path) -> None:
+    app = create_app(db_path=tmp_path / "test.db", enable_telemetry=False)
+    with TestClient(app) as client:
+        root = client.get("/")
+        assert root.status_code == 200
+        assert "text/html" in root.headers["content-type"]
+        assert "AUDIT-AGENT // INTERNAL ASSURANCE WORKBENCH" in root.text
+
+        css = client.get("/static/styles.css")
+        assert css.status_code == 200
+        assert "#F5F3EE" in css.text
+
+        js = client.get("/static/app.js")
+        assert js.status_code == 200
+        assert "innerHTML" not in js.text
+
+
+def test_sample_procurement_endpoint_serves_anonymized_doc(tmp_path: Path) -> None:
+    app = create_app(db_path=tmp_path / "test.db", enable_telemetry=False)
+    with TestClient(app) as client:
+        resp = client.get("/v1/samples/procurement")
+    assert resp.status_code == 200
+    assert "text/plain" in resp.headers["content-type"]
+    assert "HarborPort Logistics" in resp.text
+    assert "1. OVERVIEW" in resp.text
+
+
+def test_upload_upstream_503_returns_503_service_unavailable(tmp_path: Path) -> None:
+    def _raise_503(**_kw):
+        raise RuntimeError("Task execution failed: 503 UNAVAILABLE: The model is overloaded.")
+
+    app = create_app(db_path=tmp_path / "test.db", audit_runner=_raise_503, enable_telemetry=False)
+    b01_bytes = (BASELINE_DIR / "01_procurement_high_risk.txt").read_bytes()
+    with TestClient(app) as client:
+        resp = client.post(
+            "/v1/audits",
+            files={"file": ("01_procurement_high_risk.txt", b01_bytes, "text/plain")},
+        )
+    assert resp.status_code == 503
+    assert resp.headers["retry-after"] == "15"
+    body = resp.json()
+    assert "503" in body["detail"]
+    assert "unavailable" in body["detail"].lower()

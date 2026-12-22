@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUDIT-AGENT // Internal Assurance Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead" role="banner">
+    <div class="masthead-brand">AUDIT-AGENT // INTERNAL ASSURANCE WORKBENCH</div>
+    <nav class="masthead-telemetry" aria-label="System telemetry">
+      <span class="telem-item">
+        <span class="telem-dot" id="dot-api" aria-hidden="true"></span>
+        <span class="telem-label">API</span>
+        <span class="telem-val" id="val-api">CHECKING</span>
+      </span>
+      <span class="telem-sep" aria-hidden="true">/</span>
+      <span class="telem-item">
+        <span class="telem-dot" id="dot-db" aria-hidden="true"></span>
+        <span class="telem-label">SQLITE</span>
+        <span class="telem-val" id="val-db">--</span>
+      </span>
+      <span class="telem-sep" aria-hidden="true">/</span>
+      <span class="telem-item">
+        <span class="telem-dot" id="dot-mcp" aria-hidden="true"></span>
+        <span class="telem-label">MCP V2</span>
+        <span class="telem-val" id="val-mcp">--</span>
+      </span>
+      <span class="telem-sep" aria-hidden="true">/</span>
+      <span class="telem-item">
+        <span class="telem-val" id="val-model">--</span>
+      </span>
+      <span class="telem-sep" id="sep-phoenix" aria-hidden="true" hidden>/</span>
+      <a class="telem-link" id="link-phoenix" href="http://localhost:6006" target="_blank" rel="noopener noreferrer" hidden>PHOENIX</a>
+    </nav>
+  </header>
+
+  <div class="workbench">
+    <aside class="ledger-rail" aria-label="Document ingest and audit ledger">
+      <section class="rail-section ingest-section">
+        <div class="micro-label">Ingest Process Document</div>
+
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Select or drop a PDF, TXT, or Markdown file">
+          <input type="file" id="file-input" accept=".pdf,.txt,.md" hidden />
+          <div class="dropzone-title" id="dropzone-title">Drop file or click to select</div>
+          <div class="dropzone-meta" id="dropzone-meta">.PDF, .TXT, .MD &mdash; MAX 200 KB</div>
+        </div>
+
+        <div class="ingest-actions">
+          <button type="button" class="btn btn-primary" id="btn-run-audit" disabled>Run Audit</button>
+          <button type="button" class="btn btn-outline" id="btn-load-sample">Load Sample: HarborPort</button>
+        </div>
+
+        <div class="notice" id="ingest-notice" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="rail-section ledger-section">
+        <div class="ledger-header">
+          <span class="micro-label">Audit Ledger</span>
+          <span class="ledger-count" id="ledger-count">0</span>
+        </div>
+        <input
+          type="search"
+          id="ledger-filter"
+          class="ledger-filter"
+          placeholder="Filter by doc, risk, or status..."
+          aria-label="Filter audit ledger"
+        />
+        <div class="ledger-list" id="ledger-list" role="list"></div>
+      </section>
+    </aside>
+
+    <main class="dossier-stage" id="dossier-stage">
+      <div class="empty-dossier" id="empty-dossier">
+        <div class="micro-label">Archival Assurance Desk</div>
+        <h1 class="empty-title">No dossier open</h1>
+        <p class="empty-copy">
+          Upload a business process document in the left rail, execute the one-click
+          HarborPort Logistics procurement sample, or open a prior audit memorandum from the ledger.
+        </p>
+      </div>
+
+      <article class="dossier-sheet" id="dossier-sheet" hidden>
+        <div class="memo-header">
+          <div class="memo-header-left">
+            <div class="memo-kicker">INTERNAL AUDIT MEMORANDUM</div>
+            <h1 class="dossier-title" id="dossier-title">Untitled Memorandum</h1>
+          </div>
+          <div class="archival-stamp" id="archival-stamp">PENDING REVIEW</div>
+        </div>
+
+        <div class="notice notice-banner" id="insufficient-banner" hidden></div>
+
+        <div class="telemetry-strip" role="region" aria-label="Audit summary telemetry">
+          <div class="strip-cell">
+            <div class="micro-label">Overall Risk</div>
+            <div class="strip-value" id="stat-risk">--</div>
+          </div>
+          <div class="strip-cell">
+            <div class="micro-label">Run Status</div>
+            <div class="strip-value" id="stat-run">--</div>
+          </div>
+          <div class="strip-cell">
+            <div class="micro-label">Review Status</div>
+            <div class="strip-value" id="stat-review">--</div>
+          </div>
+          <div class="strip-cell">
+            <div class="micro-label">Report Date</div>
+            <div class="strip-value mono" id="stat-report-date">--</div>
+          </div>
+          <div class="strip-cell">
+            <div class="micro-label">Document Date</div>
+            <div class="strip-value mono" id="stat-doc-date">--</div>
+          </div>
+        </div>
+
+        <div class="meta-bar">
+          <div class="meta-fields">
+            <span class="meta-pair"><span class="micro-label">Audit ID</span> <code id="meta-audit-id">--</code></span>
+            <span class="meta-pair"><span class="micro-label">Doc ID</span> <code id="meta-doc-id">--</code></span>
+            <span class="meta-pair"><span class="micro-label">Model</span> <code id="meta-model">--</code></span>
+            <span class="meta-pair">
+              <span class="micro-label">Trace ID</span>
+              <a id="meta-trace-link" class="mono-link" target="_blank" rel="noopener noreferrer" hidden>--</a>
+              <code id="meta-trace-none">none</code>
+            </span>
+          </div>
+          <div class="meta-exports">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-export-json">Export JSON</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-export-md">Export Markdown</button>
+          </div>
+        </div>
+
+        <div class="governance-row" role="region" aria-label="Governance checks">
+          <div class="gov-cell" id="gov-pii">
+            <div class="micro-label">PII Governance</div>
+            <div class="gov-status" id="gov-pii-status">--</div>
+            <div class="gov-detail" id="gov-pii-detail">--</div>
+          </div>
+          <div class="gov-cell" id="gov-inj">
+            <div class="micro-label">Prompt Injection</div>
+            <div class="gov-status" id="gov-inj-status">--</div>
+            <div class="gov-detail" id="gov-inj-detail">--</div>
+          </div>
+          <div class="gov-cell" id="gov-cite">
+            <div class="micro-label">Citation Grounding</div>
+            <div class="gov-status" id="gov-cite-status">--</div>
+            <div class="gov-detail" id="gov-cite-detail">--</div>
+          </div>
+          <div class="gov-cell" id="gov-tone">
+            <div class="micro-label">Tone Compliance</div>
+            <div class="gov-status" id="gov-tone-status">--</div>
+            <div class="gov-detail" id="gov-tone-detail">--</div>
+          </div>
+        </div>
+
+        <section class="hitl-panel" id="hitl-panel" aria-label="Human-in-the-loop sign-off" hidden>
+          <div class="hitl-top">
+            <div class="micro-label">Human-in-the-Loop Sign-Off</div>
+            <div class="hitl-triggers" id="hitl-triggers"></div>
+          </div>
+
+          <div class="hitl-recorded" id="hitl-recorded" hidden></div>
+
+          <div class="hitl-form">
+            <div class="form-row">
+              <label class="field-group">
+                <span class="micro-label">Reviewer Name</span>
+                <input type="text" id="reviewer-name" class="text-input" value="Audit Lead" maxlength="120" />
+              </label>
+              <label class="field-group field-grow">
+                <span class="micro-label">Review Notes</span>
+                <input
+                  type="text"
+                  id="reviewer-notes"
+                  class="text-input"
+                  placeholder="Approval rationale or required remediation conditions..."
+                  maxlength="2000"
+                />
+              </label>
+            </div>
+            <div class="hitl-actions">
+              <button type="button" class="btn btn-primary" id="btn-approve">Approve Report</button>
+              <button type="button" class="btn btn-oxblood-outline" id="btn-reject">Reject Report</button>
+              <span class="hitl-feedback" id="hitl-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="view-tabs" role="tablist" aria-label="Dossier views">
+          <button type="button" class="tab-btn active" role="tab" id="tab-dossier" aria-selected="true" data-tab="dossier">Dossier</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-controls" aria-selected="false" data-tab="controls">Control Matrix</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-json" aria-selected="false" data-tab="json">Raw JSON</button>
+        </div>
+
+        <section class="tab-panel" id="panel-dossier" role="tabpanel" aria-labelledby="tab-dossier">
+          <div class="editorial-block">
+            <h2 class="section-heading">Executive Summary</h2>
+            <p class="body-prose" id="exec-summary"></p>
+          </div>
+
+          <div class="editorial-block">
+            <h2 class="section-heading">Risk Findings</h2>
+            <div class="findings-list" id="findings-list"></div>
+          </div>
+
+          <div class="editorial-block" id="recommendations-block">
+            <h2 class="section-heading">Key Recommendations</h2>
+            <ol class="rec-list" id="rec-list"></ol>
+          </div>
+
+          <div class="editorial-block" id="signoff-block" hidden>
+            <h2 class="section-heading">Governance Sign-Off Note</h2>
+            <p class="signoff-note" id="signoff-note"></p>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-controls" role="tabpanel" aria-labelledby="tab-controls" hidden>
+          <div class="editorial-block">
+            <h2 class="section-heading">Control Adequacy Matrix</h2>
+            <div id="control-matrix-container"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-json" role="tabpanel" aria-labelledby="tab-json" hidden>
+          <div class="json-toolbar">
+            <span class="micro-label">Canonical AuditReport JSON</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-copy-json">Copy JSON</button>
+          </div>
+          <pre class="json-viewer" id="json-viewer"></pre>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

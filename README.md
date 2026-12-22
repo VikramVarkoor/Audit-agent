@@ -1,12 +1,13 @@
 # AI Audit Risk Analyzer (`v2-prod`)
 
-A production-oriented multi-agent internal audit system built for **HarborPort Logistics** (fictional enterprise dataset) using **CrewAI**, an isolated **MCP v2** tool server (`streamable-http`), **FastAPI**, **SQLite**, **Streamlit**, **Google Gemini (`google-genai`)**, and **OpenInference / Arize Phoenix**.
+A production-oriented multi-agent internal audit system built for **HarborPort Logistics** (fictional enterprise dataset) using **CrewAI**, an isolated **MCP v2** tool server (`streamable-http`), **FastAPI**, a built-in **Swiss Archival Dossier** web workbench (`ui/`), **SQLite**, **Google Gemini (`google-genai`)**, and **OpenInference / Arize Phoenix** (plus an optional legacy **Streamlit** client).
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    UI["Streamlit Thin UI\n(app.py :8501)"] -->|HTTP JSON / Multipart| API["FastAPI Backend\n(api/server.py :8000)"]
+    UI["Swiss Archival Workbench\n(ui/ served at :8000/)"] -->|Same-Origin Fetch| API["FastAPI Backend\n(api/server.py :8000)"]
+    ST["Legacy Streamlit UI\n(app.py :8501, optional)"] -.->|HTTP| API
     API --> ING["Ingestion & Pre-Scan\n(PDF/TXT -> SEC-N clauses)"]
     ING --> ORCH["CrewAI Orchestrator\n(4 capped agents + guardrails)"]
     ORCH --> HITL["Deterministic HITL Gate\n(PII redaction + citation verify)"]
@@ -20,7 +21,7 @@ flowchart LR
 - **Dual-venv MCP isolation:** Main `./venv` pins `crewai 1.14.2`, `mcp~=1.26.0`, `pydantic~=2.11.10`, and `opentelemetry-sdk~=1.34.0`. The standalone MCP v2 server runs in `./.venv-mcp` (`mcp>=2.2.0`, `pydantic>=2.12.0`) over `streamable-http` using `MCPServer` + `ToolError` (never returning error strings with `isError=False`; unexpected crashes are redacted by the SDK).
 - **Single-LLM OpenInference tracing:** Uses `openinference-instrumentation-crewai`, `openinference-instrumentation-mcp` (context propagation only), and **only** `openinference-instrumentation-google-genai` (matching CrewAI's native Gemini provider) so tokens are never double-counted. `CREWAI_DISABLE_TELEMETRY=true` and `CREWAI_TRACING_ENABLED=false` disable proprietary SaaS telemetry while keeping OTel active.
 - **Deterministic safety & HITL gate:** Python code outside the LLM verifies `SEC-N` citations, redacts raw PII, strips injected approval phrases / persona bleed, fast-fails empty/truncated documents (`0` LLM calls), and forces `requires_human_review=True` on `HIGH`/`CRITICAL` risk, prompt injection, PII detection, ungrounded citations, or `INSUFFICIENT_DATA`.
-- **Lightweight 8GB RAM footprint:** Local stdlib `sqlite3` persistence (`data/audit_runs.db`), single-worker Uvicorn, thin HTTP-only Streamlit client, and optional local Arize Phoenix (`~/.phoenix-venv`, SQLite default).
+- **Lightweight 8GB RAM footprint:** Local stdlib `sqlite3` persistence (`data/audit_runs.db`), single-worker Uvicorn serving the zero-build static workbench (`ui/`) directly from FastAPI, optional legacy Streamlit client, and optional local Arize Phoenix (`~/.phoenix-venv`, SQLite default).
 
 ## Setup (Two Virtual Environments)
 
@@ -56,18 +57,21 @@ Start each service in its own terminal tab (Phoenix is optional):
    ./.venv-mcp/bin/python -m mcp_server.server
    ```
    *Local dev binds to `127.0.0.1:8001` with DNS rebinding protection. For non-localhost/reverse-proxy deploys, configure `MCP_ALLOWED_HOSTS` (`TransportSecuritySettings(allowed_hosts=[...])`).*
-3. **FastAPI Backend (`:8000`):**
+3. **FastAPI Backend + Built-in Web Workbench (`:8000`):**
    ```bash
    ./venv/bin/python -m uvicorn api.server:app --host 127.0.0.1 --port 8000
    ```
-4. **Thin Streamlit UI (`:8501`):**
+   Open **`http://127.0.0.1:8000/`** for the primary **Swiss Archival Dossier** workbench (zero Node build step — upload `.pdf`/`.txt`/`.md`, one-click HarborPort sample, searchable ledger, Control Matrix, HITL sign-off, and JSON/Markdown export).
+4. **Optional Legacy Streamlit UI (`:8501`):**
    ```bash
    ./venv/bin/streamlit run app.py
    ```
 
 ### API Endpoints
+- `GET /` — built-in Swiss Archival Dossier workbench (`ui/index.html`)
 - `GET /health` — SQLite DB check + non-fatal MCP v2 reachability + active model
-- `POST /v1/audits` — upload `.pdf`, `.txt`, or `.md` (HTTP `422` on empty/oversized/unsupported files)
+- `GET /v1/samples/procurement` — HarborPort Logistics sample procurement document
+- `POST /v1/audits` — upload `.pdf`, `.txt`, or `.md` (HTTP `422` on empty/oversized/unsupported files, `429` w/ `Retry-After` on rate limits, `503` on upstream overload)
 - `GET /v1/audits` — list stored runs (`data/audit_runs.db`)
 - `GET /v1/audits/{audit_id}` — fetch full `AuditReport` JSON
 - `POST /v1/audits/{audit_id}/review` — persist HITL `APPROVED` / `REJECTED` decision

@@ -22,10 +22,13 @@ os.environ.setdefault("CREWAI_TRACING_ENABLED", "false")
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+UI_DIR = REPO_ROOT / "ui"
+SAMPLE_PROCUREMENT_PATH = REPO_ROOT / "sample_docs" / "procurement_process.txt"
 load_dotenv(dotenv_path=REPO_ROOT / ".env")
 
 from crew.orchestrator import DEFAULT_AUDIT_MODEL, configure_crewai_runtime, run_audit
@@ -126,6 +129,22 @@ def extract_rate_limit_info(exc: Exception) -> tuple[bool, int, bool]:
     return True, retry_after, is_daily
 
 
+_UNAVAILABLE_MARKERS = (
+    "503",
+    "unavailable",
+    "overloaded",
+    "service unavailable",
+    "high demand",
+    "temporarily unavailable",
+)
+
+
+def is_service_unavailable_error(exc: Exception) -> bool:
+    """Detect upstream Gemini 503 UNAVAILABLE / overloaded errors across exception chains."""
+    low = _iter_exception_messages(exc).lower()
+    return any(m in low for m in _UNAVAILABLE_MARKERS)
+
+
 def check_mcp_reachable(mcp_url: str | None, timeout: float = 1.5) -> bool:
     """Lightweight TCP reachability check — never raises if MCP server is offline."""
     if not mcp_url:
@@ -172,6 +191,26 @@ def create_app(
         lifespan=lifespan,
     )
     application.state.repo = repo
+
+    if UI_DIR.is_dir():
+        application.mount("/static", StaticFiles(directory=str(UI_DIR)), name="static")
+
+    @application.get("/", include_in_schema=False)
+    def serve_workbench() -> FileResponse:
+        index_path = UI_DIR / "index.html"
+        if not index_path.is_file():
+            raise HTTPException(status_code=404, detail="Workbench UI not found.")
+        return FileResponse(str(index_path), media_type="text/html; charset=utf-8")
+
+    @application.get("/v1/samples/procurement")
+    def get_sample_procurement() -> FileResponse:
+        if not SAMPLE_PROCUREMENT_PATH.is_file():
+            raise HTTPException(status_code=404, detail="Sample procurement document not found.")
+        return FileResponse(
+            str(SAMPLE_PROCUREMENT_PATH),
+            media_type="text/plain; charset=utf-8",
+            filename="procurement_process.txt",
+        )
 
     @application.get("/health", response_model=HealthResponse)
     def health() -> HealthResponse:
@@ -252,6 +291,18 @@ def create_app(
                         "is_daily_quota": is_daily,
                     },
                     headers={"Retry-After": str(retry_after)},
+                )
+            if is_service_unavailable_error(exc):
+                return JSONResponse(
+                    status_code=503,
+                    content={
+                        "detail": (
+                            "Upstream LLM service is temporarily unavailable or overloaded "
+                            "(503 UNAVAILABLE). Please retry shortly."
+                        ),
+                        "retry_after": 15,
+                    },
+                    headers={"Retry-After": "15"},
                 )
             raise
         finally:
